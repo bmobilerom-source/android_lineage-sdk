@@ -986,13 +986,15 @@ public final class LineageSettings {
          * 0: Display the battery an icon in portrait mode
          * 1: Display the battery as a circle
          * 2: Display the battery as plain text
+         * 3: Rounded landscape icon
+         * 4: Landscape icon
          * default: 0
          */
         public static final String STATUS_BAR_BATTERY_STYLE = "status_bar_battery_style";
 
         /** @hide */
         public static final Validator STATUS_BAR_BATTERY_STYLE_VALIDATOR =
-                new InclusiveIntegerRangeValidator(0, 2);
+                new InclusiveIntegerRangeValidator(0, 4);
 
         /**
          * Status bar battery %
@@ -1721,6 +1723,212 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Whether Dynamic Island is enabled in the status bar cutout area.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND = "status_bar_dynamic_island";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Auto-enable Dynamic Island when a centered display cutout is detected.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT =
+                "status_bar_dynamic_island_auto_cutout";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Comma-separated package names allowed to trigger notification island content.
+         * Empty string means all apps.
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS =
+                "status_bar_dynamic_island_enabled_apps";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS_VALIDATOR =
+                new Validator() {
+                    @Override
+                    public boolean validate(String value) {
+                        return value != null;
+                    }
+                };
+
+        /** Dynamic Island notification plugin. 0 = off, 1 = on */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_NOTIFICATION =
+                "status_bar_dynamic_island_plugin_notification";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_NOTIFICATION_VALIDATOR =
+                sBooleanValidator;
+
+        /** Dynamic Island media plugin. 0 = off, 1 = on */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_MEDIA =
+                "status_bar_dynamic_island_plugin_media";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_MEDIA_VALIDATOR =
+                sBooleanValidator;
+
+        /** Dynamic Island battery/charging plugin. 0 = off, 1 = on */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_BATTERY =
+                "status_bar_dynamic_island_plugin_battery";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_BATTERY_VALIDATOR =
+                sBooleanValidator;
+
+        /** Dynamic Island ongoing call live session plugin. 0 = off, 1 = on */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_CALL =
+                "status_bar_dynamic_island_plugin_call";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_CALL_VALIDATOR =
+                sBooleanValidator;
+
+        /** Dynamic Island horizontal offset in dp. */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_POSITION_X =
+                "status_bar_dynamic_island_position_x";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_POSITION_X_VALIDATOR =
+                new InclusiveIntegerRangeValidator(-200, 200);
+
+        /** Dynamic Island vertical offset in dp. */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_POSITION_Y =
+                "status_bar_dynamic_island_position_y";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_POSITION_Y_VALIDATOR =
+                new InclusiveIntegerRangeValidator(-200, 200);
+
+        /** Dynamic Island compact width in dp. */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_WIDTH =
+                "status_bar_dynamic_island_width";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_WIDTH_VALIDATOR =
+                new InclusiveIntegerRangeValidator(34, 400);
+
+        /** Dynamic Island expanded height in dp. */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_HEIGHT =
+                "status_bar_dynamic_island_height";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_HEIGHT_VALIDATOR =
+                new InclusiveIntegerRangeValidator(34, 400);
+
+        /** Dynamic Island expanded corner radius in dp. */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_CORNER_RADIUS =
+                "status_bar_dynamic_island_corner_radius";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_CORNER_RADIUS_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 100);
+
+        /**
+         * Dynamic Island theme: 0 = system, 1 = light, 2 = dark, 3 = amoled
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_THEME =
+                "status_bar_dynamic_island_theme";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_THEME_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 3);
+
+        /**
+         * Dynamic Island horizontal gravity: 0 = center, 1 = left, 2 = right
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_GRAVITY =
+                "status_bar_dynamic_island_gravity";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_GRAVITY_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 2);
+
+        /**
+         * Auto-hide timeout for opened island content in milliseconds (500–60000).
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_AUTO_HIDE_MS =
+                "status_bar_dynamic_island_auto_hide_ms";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_AUTO_HIDE_MS_VALIDATOR =
+                new InclusiveIntegerRangeValidator(500, 60000);
+
+        /**
+         * Suppress standard heads-up notification pop-ups when Dynamic Island handles the alert.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_SUPPRESS_SYSTEM_NOTIFICATIONS =
+                "status_bar_dynamic_island_suppress_system_notifications";
+
+        /** @hide */
+        public static final Validator
+                STATUS_BAR_DYNAMIC_ISLAND_SUPPRESS_SYSTEM_NOTIFICATIONS_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Show compact peek only; do not auto-expand on new notifications.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PEEK_ONLY =
+                "status_bar_dynamic_island_peek_only";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PEEK_ONLY_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Tap the +N badge to open the notification shade.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_BADGE_OPENS_SHADE =
+                "status_bar_dynamic_island_badge_opens_shade";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_BADGE_OPENS_SHADE_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Style low- and high-importance notifications differently on the island.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_PRIORITY_STYLING =
+                "status_bar_dynamic_island_priority_styling";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_PRIORITY_STYLING_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Show navigation turn hints from maps apps on the island.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS =
+                "status_bar_dynamic_island_navigation_hints";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Tint the island pill using system wallpaper colors (System theme only).
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT =
+                "status_bar_dynamic_island_monet_tint";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT_VALIDATOR =
+                sBooleanValidator;
+
+        /**
          * Whether to allow one finger quick settings expansion on the side of the statusbar.
          * 0 = 0ff, 1 = right, 2 = left
          */
@@ -2213,6 +2421,47 @@ public final class LineageSettings {
             VALIDATORS.put(LOCKSCREEN_ROTATION, LOCKSCREEN_ROTATION_VALIDATOR);
             VALIDATORS.put(SHOW_ALARM_ICON, SHOW_ALARM_ICON_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_IME_SWITCHER, STATUS_BAR_IME_SWITCHER_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND, STATUS_BAR_DYNAMIC_ISLAND_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT,
+                    STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS,
+                    STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_NOTIFICATION,
+                    STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_NOTIFICATION_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_MEDIA,
+                    STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_MEDIA_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_BATTERY,
+                    STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_BATTERY_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_CALL,
+                    STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_CALL_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_POSITION_X,
+                    STATUS_BAR_DYNAMIC_ISLAND_POSITION_X_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_POSITION_Y,
+                    STATUS_BAR_DYNAMIC_ISLAND_POSITION_Y_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_WIDTH,
+                    STATUS_BAR_DYNAMIC_ISLAND_WIDTH_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_HEIGHT,
+                    STATUS_BAR_DYNAMIC_ISLAND_HEIGHT_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_CORNER_RADIUS,
+                    STATUS_BAR_DYNAMIC_ISLAND_CORNER_RADIUS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_THEME,
+                    STATUS_BAR_DYNAMIC_ISLAND_THEME_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_GRAVITY,
+                    STATUS_BAR_DYNAMIC_ISLAND_GRAVITY_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_AUTO_HIDE_MS,
+                    STATUS_BAR_DYNAMIC_ISLAND_AUTO_HIDE_MS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_SUPPRESS_SYSTEM_NOTIFICATIONS,
+                    STATUS_BAR_DYNAMIC_ISLAND_SUPPRESS_SYSTEM_NOTIFICATIONS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PEEK_ONLY,
+                    STATUS_BAR_DYNAMIC_ISLAND_PEEK_ONLY_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_BADGE_OPENS_SHADE,
+                    STATUS_BAR_DYNAMIC_ISLAND_BADGE_OPENS_SHADE_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_PRIORITY_STYLING,
+                    STATUS_BAR_DYNAMIC_ISLAND_PRIORITY_STYLING_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS,
+                    STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT,
+                    STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_QUICK_QS_PULLDOWN,
                     STATUS_BAR_QUICK_QS_PULLDOWN_VALIDATOR);
             VALIDATORS.put(QS_SHOW_BRIGHTNESS_SLIDER, QS_SHOW_BRIGHTNESS_SLIDER_VALIDATOR);

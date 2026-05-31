@@ -459,6 +459,53 @@ public class LineageDatabaseHelper extends SQLiteOpenHelper{
             loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_CLOCK,
                     R.integer.def_clock_position);
 
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND,
+                    R.integer.def_status_bar_dynamic_island);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT,
+                    R.integer.def_status_bar_dynamic_island_auto_cutout);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_NOTIFICATION,
+                    R.integer.def_status_bar_dynamic_island_plugin_notification);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_CALL,
+                    R.integer.def_status_bar_dynamic_island_plugin_call);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_MEDIA,
+                    R.integer.def_status_bar_dynamic_island_plugin_media);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PLUGIN_BATTERY,
+                    R.integer.def_status_bar_dynamic_island_plugin_battery);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_POSITION_X,
+                    R.integer.def_status_bar_dynamic_island_position_x);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_POSITION_Y,
+                    R.integer.def_status_bar_dynamic_island_position_y);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_WIDTH,
+                    R.integer.def_status_bar_dynamic_island_width);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_HEIGHT,
+                    R.integer.def_status_bar_dynamic_island_height);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_CORNER_RADIUS,
+                    R.integer.def_status_bar_dynamic_island_corner_radius);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_THEME,
+                    R.integer.def_status_bar_dynamic_island_theme);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_GRAVITY,
+                    R.integer.def_status_bar_dynamic_island_gravity);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_AUTO_HIDE_MS,
+                    R.integer.def_status_bar_dynamic_island_auto_hide_ms);
+            loadIntegerSetting(stmt,
+                    LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_SUPPRESS_SYSTEM_NOTIFICATIONS,
+                    R.integer.def_status_bar_dynamic_island_suppress_system_notifications);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PEEK_ONLY,
+                    R.integer.def_status_bar_dynamic_island_peek_only);
+            loadIntegerSetting(stmt,
+                    LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_BADGE_OPENS_SHADE,
+                    R.integer.def_status_bar_dynamic_island_badge_opens_shade);
+            loadIntegerSetting(stmt,
+                    LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_PRIORITY_STYLING,
+                    R.integer.def_status_bar_dynamic_island_priority_styling);
+            loadIntegerSetting(stmt,
+                    LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS,
+                    R.integer.def_status_bar_dynamic_island_navigation_hints);
+            loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT,
+                    R.integer.def_status_bar_dynamic_island_monet_tint);
+            loadStringSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS,
+                    R.string.def_status_bar_dynamic_island_enabled_apps);
+
             if (mContext.getResources().getBoolean(R.bool.def_notification_pulse_custom_enable)) {
                 loadStringSetting(stmt, LineageSettings.System.NOTIFICATION_LIGHT_PULSE_CUSTOM_VALUES,
                         R.string.def_notification_pulse_custom_value);
