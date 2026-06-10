@@ -1959,6 +1959,45 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Whether Music Tap volume-button media controls are enabled.
+         * 0 = off, 1 = on
+         */
+        public static final String MUSICTAP_ENABLED = "musictap_enabled";
+
+        /** @hide */
+        public static final Validator MUSICTAP_ENABLED_VALIDATOR = sBooleanValidator;
+
+        /**
+         * When Music Tap volume controls are active.
+         * 0 = screen off, 1 = screen on, 2 = always
+         */
+        public static final String MUSICTAP_WORKING_MODE = "musictap_working_mode";
+
+        /** @hide */
+        public static final Validator MUSICTAP_WORKING_MODE_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 2);
+
+        /**
+         * Long-press threshold in milliseconds for Music Tap.
+         * 0 = use system default long-press timeout.
+         */
+        public static final String MUSICTAP_LONG_PRESS_MS = "musictap_long_press_ms";
+
+        /** @hide */
+        public static final Validator MUSICTAP_LONG_PRESS_MS_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 5000);
+
+        /**
+         * Haptic feedback level for Music Tap.
+         * 0 = off, 1 = light, 2 = medium
+         */
+        public static final String MUSICTAP_HAPTIC_LEVEL = "musictap_haptic_level";
+
+        /** @hide */
+        public static final Validator MUSICTAP_HAPTIC_LEVEL_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 2);
+
+        /**
          * Use EdgeGesture Service for system gestures in PhoneWindowManager
          * 0 = 0ff, 1 = on
          */
@@ -2466,6 +2505,10 @@ public final class LineageSettings {
                     STATUS_BAR_QUICK_QS_PULLDOWN_VALIDATOR);
             VALIDATORS.put(QS_SHOW_BRIGHTNESS_SLIDER, QS_SHOW_BRIGHTNESS_SLIDER_VALIDATOR);
             VALIDATORS.put(VOLBTN_MUSIC_CONTROLS, VOLBTN_MUSIC_CONTROLS_VALIDATOR);
+            VALIDATORS.put(MUSICTAP_ENABLED, MUSICTAP_ENABLED_VALIDATOR);
+            VALIDATORS.put(MUSICTAP_WORKING_MODE, MUSICTAP_WORKING_MODE_VALIDATOR);
+            VALIDATORS.put(MUSICTAP_LONG_PRESS_MS, MUSICTAP_LONG_PRESS_MS_VALIDATOR);
+            VALIDATORS.put(MUSICTAP_HAPTIC_LEVEL, MUSICTAP_HAPTIC_LEVEL_VALIDATOR);
             VALIDATORS.put(USE_EDGE_SERVICE_FOR_GESTURES,
                     USE_EDGE_SERVICE_FOR_GESTURES_VALIDATOR);
             VALIDATORS.put(CALL_RECORDING_FORMAT, CALL_RECORDING_FORMAT_VALIDATOR);
