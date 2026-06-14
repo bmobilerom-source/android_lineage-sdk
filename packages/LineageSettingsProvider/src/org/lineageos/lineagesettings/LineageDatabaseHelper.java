@@ -503,6 +503,9 @@ public class LineageDatabaseHelper extends SQLiteOpenHelper{
                     R.integer.def_status_bar_dynamic_island_navigation_hints);
             loadIntegerSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT,
                     R.integer.def_status_bar_dynamic_island_monet_tint);
+            loadIntegerSetting(stmt,
+                    LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD,
+                    R.integer.def_status_bar_dynamic_island_hide_on_keyguard);
             loadStringSetting(stmt, LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_ENABLED_APPS,
                     R.string.def_status_bar_dynamic_island_enabled_apps);
 

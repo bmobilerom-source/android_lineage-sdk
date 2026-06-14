@@ -1929,6 +1929,17 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Hide Dynamic Island while the lock screen is showing.
+         * 0 = show on lock screen, 1 = hide on lock screen
+         */
+        public static final String STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD =
+                "status_bar_dynamic_island_hide_on_keyguard";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD_VALIDATOR =
+                sBooleanValidator;
+
+        /**
          * Whether to allow one finger quick settings expansion on the side of the statusbar.
          * 0 = 0ff, 1 = right, 2 = left
          */
@@ -2501,6 +2512,8 @@ public final class LineageSettings {
                     STATUS_BAR_DYNAMIC_ISLAND_NAVIGATION_HINTS_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT,
                     STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD,
+                    STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_QUICK_QS_PULLDOWN,
                     STATUS_BAR_QUICK_QS_PULLDOWN_VALIDATOR);
             VALIDATORS.put(QS_SHOW_BRIGHTNESS_SLIDER, QS_SHOW_BRIGHTNESS_SLIDER_VALIDATOR);
