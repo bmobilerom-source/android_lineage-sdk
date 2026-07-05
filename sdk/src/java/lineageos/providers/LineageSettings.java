@@ -3342,6 +3342,19 @@ public final class LineageSettings {
 
         /** @hide */
         public static final Validator BERRY_BLACK_THEME_VALIDATOR = sBooleanValidator;
+
+        /**
+         * SafeAlert SOS preset for Quick Settings and EmergencyInfo.
+         * 0 = off (shake/SMS/siren disabled)
+         * 1 = SMS (shake + SMS with location, no siren)
+         * 2 = full (shake + SMS + siren)
+         * @hide
+         */
+        public static final String SAFEALERT_SOS_MODE = "safealert_sos_mode";
+
+        /** @hide */
+        public static final Validator SAFEALERT_SOS_MODE_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 2);
         // endregion
 
         /**
@@ -3364,6 +3377,7 @@ public final class LineageSettings {
                 new ArrayMap<String, Validator>();
         static {
             VALIDATORS.put(BERRY_BLACK_THEME, BERRY_BLACK_THEME_VALIDATOR);
+            VALIDATORS.put(SAFEALERT_SOS_MODE, SAFEALERT_SOS_MODE_VALIDATOR);
             VALIDATORS.put(GESTURE_BACK_EXCLUDE_TOP, GESTURE_BACK_EXCLUDE_TOP_VALIDATOR);
             VALIDATORS.put(NETWORK_TRAFFIC_MODE, NETWORK_TRAFFIC_MODE_VALIDATOR);
             VALIDATORS.put(NETWORK_TRAFFIC_POSITION, NETWORK_TRAFFIC_POSITION_VALIDATOR);
