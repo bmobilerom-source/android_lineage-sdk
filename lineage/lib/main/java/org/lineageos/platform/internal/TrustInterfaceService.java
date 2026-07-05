@@ -37,6 +37,13 @@ import java.util.Date;
 public class TrustInterfaceService extends LineageSystemService {
     private static final String TAG = "LineageTrustInterfaceService";
 
+    /**
+     * When false, Trust never posts onboarding or security-warning notifications.
+     * Custom/test-keys builds otherwise spam "build signature" alerts every boot.
+     * Trust status UI in LineageParts remains available; only popups are suppressed.
+     */
+    private static final boolean TRUST_NOTIFICATIONS_ENABLED = false;
+
     private static final String PLATFORM_SECURITY_PATCHES = "ro.build.version.security_patch";
     private static final String VENDOR_SECURITY_PATCHES = "ro.vendor.build.security_patch";
     private static final String LINEAGE_VENDOR_SECURITY_PATCHES =
@@ -78,6 +85,17 @@ public class TrustInterfaceService extends LineageSystemService {
         if (phase == PHASE_BOOT_COMPLETED) {
             mNotificationManager = mContext.getSystemService(NotificationManager.class);
 
+            if (!TRUST_NOTIFICATIONS_ENABLED) {
+                // Mark onboarded so nothing else tries to re-prompt, and skip warning tests.
+                if (!hasOnboardedUser()) {
+                    LineageSettings.System.putInt(mContext.getContentResolver(),
+                            LineageSettings.System.TRUST_INTERFACE_HINTED, 1);
+                }
+                LineageSettings.Secure.putInt(mContext.getContentResolver(),
+                        LineageSettings.Secure.TRUST_WARNINGS, 0);
+                return;
+            }
+
             // Onboard
             if (!hasOnboardedUser()) {
                 postOnBoardingNotification();
@@ -92,6 +110,9 @@ public class TrustInterfaceService extends LineageSystemService {
     /* Public methods implementation */
 
     private boolean postNotificationForFeatureInternal(int feature) {
+        if (!TRUST_NOTIFICATIONS_ENABLED) {
+            return false;
+        }
         if (!hasOnboardedUser() || !isWarningAllowed(feature)) {
             return false;
         }
@@ -151,6 +172,9 @@ public class TrustInterfaceService extends LineageSystemService {
     }
 
     private boolean postOnBoardingNotification() {
+        if (!TRUST_NOTIFICATIONS_ENABLED) {
+            return false;
+        }
         String title = mContext.getString(R.string.trust_notification_title_onboarding);
         String message = mContext.getString(R.string.trust_notification_content_onboarding);
         Intent intent = new Intent(INTENT_ONBOARDING);
