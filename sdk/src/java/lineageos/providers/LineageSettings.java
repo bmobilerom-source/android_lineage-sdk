@@ -1940,6 +1940,65 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Whether Bubble Notice (edge floating notification bubbles) is enabled.
+         * Mutually exclusive with {@link #STATUS_BAR_DYNAMIC_ISLAND}.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_BUBBLE_NOTICE = "status_bar_bubble_notice";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_BUBBLE_NOTICE_VALIDATOR = sBooleanValidator;
+
+        /**
+         * Comma-separated package names allowed to show Bubble Notice.
+         * Empty string means no apps (opt-in allowlist).
+         */
+        public static final String STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS =
+                "status_bar_bubble_notice_enabled_apps";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS_VALIDATOR =
+                new Validator() {
+                    @Override
+                    public boolean validate(String value) {
+                        return value != null;
+                    }
+                };
+
+        /**
+         * Suppress heads-up notifications when Bubble Notice handles the alert.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_BUBBLE_NOTICE_SUPPRESS_HUN =
+                "status_bar_bubble_notice_suppress_hun";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_BUBBLE_NOTICE_SUPPRESS_HUN_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Cancel the original shade notification when showing a Bubble Notice bubble.
+         * 0 = off, 1 = on
+         */
+        public static final String STATUS_BAR_BUBBLE_NOTICE_TAKE_OVER =
+                "status_bar_bubble_notice_take_over";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_BUBBLE_NOTICE_TAKE_OVER_VALIDATOR =
+                sBooleanValidator;
+
+        /**
+         * Hide Bubble Notice while the lock screen is showing.
+         * 0 = show on lock screen, 1 = hide on lock screen
+         */
+        public static final String STATUS_BAR_BUBBLE_NOTICE_HIDE_ON_KEYGUARD =
+                "status_bar_bubble_notice_hide_on_keyguard";
+
+        /** @hide */
+        public static final Validator STATUS_BAR_BUBBLE_NOTICE_HIDE_ON_KEYGUARD_VALIDATOR =
+                sBooleanValidator;
+
+        /**
          * Whether to allow one finger quick settings expansion on the side of the statusbar.
          * 0 = 0ff, 1 = right, 2 = left
          */
@@ -2514,6 +2573,15 @@ public final class LineageSettings {
                     STATUS_BAR_DYNAMIC_ISLAND_MONET_TINT_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD,
                     STATUS_BAR_DYNAMIC_ISLAND_HIDE_ON_KEYGUARD_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_BUBBLE_NOTICE, STATUS_BAR_BUBBLE_NOTICE_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS,
+                    STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_BUBBLE_NOTICE_SUPPRESS_HUN,
+                    STATUS_BAR_BUBBLE_NOTICE_SUPPRESS_HUN_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_BUBBLE_NOTICE_TAKE_OVER,
+                    STATUS_BAR_BUBBLE_NOTICE_TAKE_OVER_VALIDATOR);
+            VALIDATORS.put(STATUS_BAR_BUBBLE_NOTICE_HIDE_ON_KEYGUARD,
+                    STATUS_BAR_BUBBLE_NOTICE_HIDE_ON_KEYGUARD_VALIDATOR);
             VALIDATORS.put(STATUS_BAR_QUICK_QS_PULLDOWN,
                     STATUS_BAR_QUICK_QS_PULLDOWN_VALIDATOR);
             VALIDATORS.put(QS_SHOW_BRIGHTNESS_SLIDER, QS_SHOW_BRIGHTNESS_SLIDER_VALIDATOR);
